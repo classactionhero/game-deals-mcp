@@ -1,0 +1,10 @@
+[
+ {"name":"top_deals","arguments":{},"note":"golden 1 top deals by rating"},
+ {"name":"top_deals","arguments":{"max_price":5,"min_savings":90},"note":"golden 2 filtered deals"},
+ {"name":"search_games","arguments":{"title":"Portal 2"},"note":"golden 3 search Portal 2"},
+ {"name":"game_deals","arguments":{"game_id":"36"},"note":"golden 4 Portal 2 offers"},
+ {"name":"deal_verdict","arguments":{"game_id":"36"},"note":"golden 5 Portal 2 verdict"},
+ {"name":"price_history","arguments":{"game_id":"36"},"note":"golden 6 Portal 2 cheapest ever"},
+ {"name":"search_games","arguments":{"title":"zxqw nonsense game that does not exist 12345"},"note":"golden 7 honest empty"},
+ {"name":"deal_stats","arguments":{},"note":"golden 8 coverage stats"}
+]
