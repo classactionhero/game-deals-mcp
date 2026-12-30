@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.classactionhero/game-deals",
+  "description": "Live PC game deals judged against the historical low: cheapest ever price, store offers, verdicts.",
+  "title": "Game Deals and Price History",
+  "version": "1.0.1",
+  "websiteUrl": "https://game-deals-mcp.jzeichner.workers.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://game-deals-mcp.jzeichner.workers.dev/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/classactionhero/game-deals-mcp",
+    "source": "github"
+  }
+}
