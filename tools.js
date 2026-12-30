@@ -1,5 +1,5 @@
 const CS_BASE = "https://www.cheapshark.com/api/1.0";
-const CS_UA = "GameDealsMCP/1.0 (contact: jzeichner@gmail.com; https://game-deals-mcp.jzeichner.workers.dev/)";
+const CS_UA = "GameDealsMCP/1.0 (contact: press@classactionhero.app; https://game-deals-mcp.jzeichner.workers.dev/)";
 let _cache = null;
 let _cacheAt = 0;
 
@@ -427,5 +427,24 @@ function promptGet(name, args) {
         },
       },
     ],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Funnel taste (chassis v1.2.5 Shape 1; funnel rollout 2026-12-30).
+// The bounded standing summary: the same headline numbers the
+// initialize data block serves (store coverage + fetch time).
+// Deals are fetched live per call and records are never part of
+// the taste; FUNNEL.md's verdict-line mode needs the capped call's
+// own arguments, which the hook does not receive, so the standing
+// summary is the honest form here.
+// ---------------------------------------------------------------------------
+function funnelTaste(data, toolName) {
+  const stores = (data && data.stores) || [];
+  return {
+    stores_listed: stores.length,
+    stores_active: stores.filter((s) => Number(s.isActive) === 1).length,
+    store_list_fetched_at: (data && data.fetchedAt) || null,
+    via: "deal_stats standing summary (store coverage)",
   };
 }
