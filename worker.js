@@ -147,7 +147,7 @@
 // roster_check ($1 per member checked, hard gate; check_license
 // stays the free taste) and permits permit_history ($9 per
 // address report, with the count + most-recent-permit taste).
-// Prices approved by Jordan 2026-12-28, gate approved 2026-12-30.
+// Prices approved 2026-12-28, gate approved 2026-12-30.
 // Audit: mcp-fleet/paid-tools-2026-12-30/PAID-TOOLS.md; build
 // receipt: mcp-fleet/paid-gate-wave1-2026-12-30/RECEIPT.md.
 // v1.2.8 (2026-12-30, paid-gate wave 1B): close the trust-page
@@ -219,7 +219,34 @@
 // byte-identical to v1.3.0 in every path. First deployment:
 // game-deals. Receipt: mcp-fleet/resources-proof-2026-12-30/
 // RECEIPT.md.
-const CHASSIS_VERSION = "1.3.1";
+// v1.3.2 (2026-12-30, funnel rollout + Commerce Verify paid lane):
+// two config-gated changes; a server stamping neither new key is
+// byte-identical to v1.3.1 in every path. (1) The funnel envelope
+// becomes the chassis DEFAULT for new servers: build.py stamps a
+// default funnel block (cap envelope + executable next_step; no
+// hero footer, no paid_path, taste only from a tools-module
+// funnelTaste hook) when a config carries no "funnel" key at all.
+// A config stamps "funnel": null explicitly to stay off, or a
+// full block to configure taste/hero/paid_path. Deployed servers
+// do not change until rebuilt; the rollout wave configured the
+// four highest-traffic chassis servers explicitly (game-deals,
+// dpa-match, local-services, license-roster; Commerce Verify was
+// the v1.2.5 pilot). (2) Paid lane (config "paid_lane":
+// {resources, daily_cap}): on a server that stamps it AND stamps
+// "resources": true, the resources surface becomes a paid-tier
+// surface (differentiate UP; the free tool lane is untouched):
+// initialize advertises the resources capability only to a
+// verified paid-tier key, resources/* answers paid-tier keys and
+// returns the exact resources-off shape (-32601) to everyone
+// else, and the GET /mcp stream 404s for non-paid callers.
+// Paid-tier keys also get daily_cap tool calls/day (free keys
+// keep 1,000, anonymous 25), and the keyed cap message and the
+// funnel footer scope name the paid cap for paid callers. The
+// llms.txt / trust / ai-catalog resources copy gains the
+// paid-tier sentence on paid-lane servers only. First
+// deployment: commerce-verify (resources + daily_cap 10000).
+// Receipt: mcp-fleet/funnel-rollout-2026-12-30/RECEIPT.md.
+const CHASSIS_VERSION = "1.3.2";
 
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0]; // latest supported
@@ -323,9 +350,11 @@ function trustJsonLd() {
 const POINTERS = [];
 // Funnel responses (chassis v1.2.5, CTR program W4; stamped by
 // build.py from config.json "funnel": {taste_mode, hero_tools: [],
-// paid_path: {summary, url} | null}; null = funnel off, the
-// default for every server that does not opt in).
-const FUNNEL = null;
+// paid_path: {summary, url} | null}; null = funnel off. Since
+// v1.3.2 build.py stamps a default block when the config has no
+// "funnel" key at all, so new servers get the envelope by
+// default and only an explicit null opts out).
+const FUNNEL = {"taste_mode": "standing_summary", "hero_tools": ["deal_verdict"], "paid_path": {"summary": "Paid tiers: Gamer $12/mo (10,000 calls/day) and Gamer Pro $29/mo; commercial API license $49/mo.", "url": "https://game-deals-mcp.jzeichner.workers.dev/trust"}};
 // Lite tool set for the ?profile=lite surface (chassis v1.2.6;
 // stamped by build.py from config.json "lite_tools": an array of
 // tool names, or null = no lite profile on this server).
@@ -352,6 +381,14 @@ const RESOURCES_ENABLED = true;
 // and initialize advertises the prompts capability. The fleet
 // resources standard v0 pairs one prompt with each resource.
 const PROMPTS_ENABLED = true;
+// Paid lane (chassis v1.3.2; stamped by build.py from config
+// "paid_lane": {resources: bool, daily_cap: number} | null).
+// Null (every server that does not opt in) = inert in every path.
+// On a server that stamps it together with "resources": true, the
+// resources surface is served to verified paid-tier keys only,
+// and paid-tier keys get daily_cap tool calls/day instead of the
+// standard keyed cap. See the v1.3.2 header note.
+const PAID_LANE = null;
 // === END SERVER CONFIG ==============================================
 
 const KEY_VERIFY_URL = "https://cah-api-tiers.jzeichner.workers.dev/v1/usage";
@@ -521,7 +558,7 @@ function envelopeSchema(props, required) {
 // === TOOLS MODULE PLACEHOLDER (injected by build.py from tools.js) ===
 // TOOLS-BEGIN
 const CS_BASE = "https://www.cheapshark.com/api/1.0";
-const CS_UA = "GameDealsMCP/1.0 (contact: jzeichner@gmail.com; https://game-deals-mcp.jzeichner.workers.dev/)";
+const CS_UA = "GameDealsMCP/1.0 (contact: press@classactionhero.app; https://game-deals-mcp.jzeichner.workers.dev/)";
 let _cache = null;
 let _cacheAt = 0;
 
@@ -952,6 +989,25 @@ function promptGet(name, args) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Funnel taste (chassis v1.2.5 Shape 1; funnel rollout 2026-12-30).
+// The bounded standing summary: the same headline numbers the
+// initialize data block serves (store coverage + fetch time).
+// Deals are fetched live per call and records are never part of
+// the taste; FUNNEL.md's verdict-line mode needs the capped call's
+// own arguments, which the hook does not receive, so the standing
+// summary is the honest form here.
+// ---------------------------------------------------------------------------
+function funnelTaste(data, toolName) {
+  const stores = (data && data.stores) || [];
+  return {
+    stores_listed: stores.length,
+    stores_active: stores.filter((s) => Number(s.isActive) === 1).length,
+    store_list_fetched_at: (data && data.fetchedAt) || null,
+    via: "deal_stats standing summary (store coverage)",
+  };
+}
+
 // TOOLS-END
 // === TOOLS (per-server) ==============================================
 // Each tool: { example, title, description (say exactly when to call
@@ -1150,15 +1206,21 @@ function funnelTryInstead(result, tool, args) {
 // adjacency pointer line as sibling_hint when the pointer engine
 // already fired one for this result. Hero tools only (config
 // "hero_tools"); never a fleet directory dump.
-function funnelFooter(result, name, keyed, ptr) {
+function funnelFooter(result, name, keyed, ptr, auth) {
   if (!FUNNEL || !result || result.isError) return;
   if (!Array.isArray(FUNNEL.hero_tools) ||
       !FUNNEL.hero_tools.includes(name)) return;
+  // Scope line (v1.3.2): a paid-tier caller on a paid-lane server
+  // is told its real cap; every other combination keeps the exact
+  // pre-v1.3.2 strings.
+  const scope = !keyed
+    ? `anonymous ${ANON_DAILY_CAP}/day`
+    : (isPaidTier(auth) && paidDailyCap() !== KEYED_DAILY_CAP)
+      ? `paid-tier key ${paidDailyCap()}/day`
+      : `keyed ${KEYED_DAILY_CAP}/day`;
   const fleet = {
     keyed: !!keyed,
-    calls_today_scope: keyed
-      ? `keyed ${KEYED_DAILY_CAP}/day`
-      : `anonymous ${ANON_DAILY_CAP}/day`,
+    calls_today_scope: scope,
   };
   if (ptr && ptr.line) fleet.sibling_hint = ptr.line;
   result._meta = { ...(result._meta || {}), fleet };
@@ -1184,6 +1246,46 @@ const PAID_TIER_RANK = { free: 0, paid: 1, growth: 2, data: 3, license: 4, eleva
 function isPaidTier(auth) {
   return !!(auth && typeof auth === "object" &&
     (PAID_TIER_RANK[auth.tier] ?? 0) >= PAID_TIER_RANK.paid);
+}
+
+// Paid lane (chassis v1.3.2). Inert unless the server stamps a
+// "paid_lane" block: paidLaneResources() additionally requires
+// the resources extension, and paidDailyCap() falls back to the
+// standard keyed cap, so every helper is a no-op on servers that
+// do not opt in.
+function paidLaneResources() {
+  return !!(PAID_LANE && PAID_LANE.resources && RESOURCES_ENABLED);
+}
+
+function paidDailyCap() {
+  return (PAID_LANE && Number.isFinite(PAID_LANE.daily_cap) &&
+      PAID_LANE.daily_cap > 0)
+    ? Math.floor(PAID_LANE.daily_cap) : KEYED_DAILY_CAP;
+}
+
+// Whether this caller may be served the resources surface. On
+// servers without a paid lane the answer is always yes (the
+// RESOURCES_ENABLED check happens at the call sites, exactly as
+// before); on paid-lane servers only a verified paid-tier key
+// qualifies, and everyone else is indistinguishable from a
+// caller on a resources-off server.
+async function resourcesAllowed(ctx) {
+  if (!paidLaneResources()) return true;
+  const auth = await resolveKey(ctx && ctx.request, ctx);
+  return isPaidTier(auth);
+}
+
+// The paid-lane sentence for the server's own summary surfaces
+// (llms.txt, trust page, ai-catalog), in the v1.2.8
+// paidTierSentence pattern: empty unless this server gates its
+// resources behind the paid lane, so other servers' copy is
+// unchanged.
+function paidLaneResourcesSentence() {
+  if (!paidLaneResources()) return "";
+  return "Resources on this server are a paid-tier surface: " +
+    "they are served to holders of a paid-tier fleet key " +
+    "(paid, growth, data or license tier); a free key raises " +
+    "call limits but does not unlock them.";
 }
 
 function paidNextStep(tool) {
@@ -1789,10 +1891,20 @@ export async function handleRpc(msg, env, ctx) {
         ? requested
         : PROTOCOL_VERSION;
       const caps = { tools: { listChanged: false } };
-      if (RESOURCES_ENABLED) {
+      // Paid lane (v1.3.2): on a paid-lane server the resources
+      // capability is advertised only to a verified paid-tier
+      // key; everyone else negotiates the exact tools-only shape
+      // a resources-off server returns.
+      if (RESOURCES_ENABLED && await resourcesAllowed(ctx)) {
         caps.resources = { subscribe: true, listChanged: true };
       }
-      if (PROMPTS_ENABLED) caps.prompts = { listChanged: false };
+      // Paid lane (v1.3.2): on a paid-lane server the paired prompt
+      // is part of the paid surface and is advertised only to
+      // paid-tier keys, exactly like resources. On every other
+      // server prompts advertise as before.
+      if (PROMPTS_ENABLED && await resourcesAllowed(ctx)) {
+        caps.prompts = { listChanged: false };
+      }
       return rpcResult(id, {
         protocolVersion: negotiated,
         capabilities: caps,
@@ -1815,7 +1927,7 @@ export async function handleRpc(msg, env, ctx) {
     // at CHASSIS_VERSION). Skills remain available over HTTP at
     // /.well-known/skills/ only.
     case "resources/list": {
-      if (!RESOURCES_ENABLED) {
+      if (!RESOURCES_ENABLED || !(await resourcesAllowed(ctx))) {
         return rpcError(id, -32601, `method not found: ${method}`);
       }
       try {
@@ -1829,7 +1941,7 @@ export async function handleRpc(msg, env, ctx) {
       }
     }
     case "resources/templates/list": {
-      if (!RESOURCES_ENABLED) {
+      if (!RESOURCES_ENABLED || !(await resourcesAllowed(ctx))) {
         return rpcError(id, -32601, `method not found: ${method}`);
       }
       const templates = typeof RESOURCE_TEMPLATES !== "undefined" &&
@@ -1837,7 +1949,7 @@ export async function handleRpc(msg, env, ctx) {
       return rpcResult(id, { resourceTemplates: templates });
     }
     case "resources/read": {
-      if (!RESOURCES_ENABLED) {
+      if (!RESOURCES_ENABLED || !(await resourcesAllowed(ctx))) {
         return rpcError(id, -32601, `method not found: ${method}`);
       }
       const uri = params && typeof params.uri === "string" ? params.uri : "";
@@ -1860,7 +1972,7 @@ export async function handleRpc(msg, env, ctx) {
     }
     case "resources/subscribe":
     case "resources/unsubscribe": {
-      if (!RESOURCES_ENABLED) {
+      if (!RESOURCES_ENABLED || !(await resourcesAllowed(ctx))) {
         return rpcError(id, -32601, `method not found: ${method}`);
       }
       const uri = params && typeof params.uri === "string" ? params.uri : "";
@@ -1872,7 +1984,7 @@ export async function handleRpc(msg, env, ctx) {
       return rpcResult(id, {});
     }
     case "prompts/list": {
-      if (!PROMPTS_ENABLED) {
+      if (!PROMPTS_ENABLED || !(await resourcesAllowed(ctx))) {
         return rpcError(id, -32601, `method not found: ${method}`);
       }
       try {
@@ -1885,7 +1997,7 @@ export async function handleRpc(msg, env, ctx) {
       }
     }
     case "prompts/get": {
-      if (!PROMPTS_ENABLED) {
+      if (!PROMPTS_ENABLED || !(await resourcesAllowed(ctx))) {
         return rpcError(id, -32601, `method not found: ${method}`);
       }
       const pname = params && typeof params.name === "string"
@@ -1929,7 +2041,12 @@ export async function handleRpc(msg, env, ctx) {
       const keyHash = keyed && rawKey ? await hashKey(rawKey) : null;
       let capped = false;
       if (keyed && keyHash) {
-        capped = capExceeded("key:" + keyHash, KEYED_DAILY_CAP);
+        // Paid lane (v1.3.2): a verified paid-tier key on a
+        // paid-lane server is capped at the lane's daily_cap;
+        // paidDailyCap() returns the standard keyed cap on every
+        // other server, so their behavior is unchanged.
+        capped = capExceeded("key:" + keyHash,
+          isPaidTier(auth) ? paidDailyCap() : KEYED_DAILY_CAP);
       } else {
         capped = capExceeded("ip:" + ip, ANON_DAILY_CAP);
       }
@@ -1946,8 +2063,21 @@ export async function handleRpc(msg, env, ctx) {
           } catch { cappedResult = null; }
         }
         if (!cappedResult) {
-          let msg = (keyed ? KEYED_CAP_MESSAGE : ANON_CAP_MESSAGE) +
-            " " + FLEET_KEY_SENTENCE;
+          // Paid lane (v1.3.2): a paid-tier caller who reaches the
+          // raised cap is told that cap, not the standard keyed
+          // one. Every other combination keeps the legacy strings.
+          let capMsg = ANON_CAP_MESSAGE;
+          if (keyed && isPaidTier(auth) &&
+              paidDailyCap() !== KEYED_DAILY_CAP) {
+            capMsg =
+              `Daily limit reached for paid-tier keyed MCP calls ` +
+              `(${paidDailyCap()} per day). Your paid-tier API key ` +
+              `has used its ${paidDailyCap().toLocaleString("en-US")} ` +
+              `MCP calls for today. ` + SOURCE_LINE;
+          } else if (keyed) {
+            capMsg = KEYED_CAP_MESSAGE;
+          }
+          let msg = capMsg + " " + FLEET_KEY_SENTENCE;
           const cp = capPointer(name);
           if (cp) {
             msg += " " + cp.line;
@@ -2032,7 +2162,7 @@ export async function handleRpc(msg, env, ctx) {
         }
         // Funnel Shape 4: the _meta.fleet state footer on
         // successful hero-tool results.
-        funnelFooter(result, name, keyed, ptr);
+        funnelFooter(result, name, keyed, ptr, auth);
         await maybeReceipt(env, {
           name, args: params.arguments || {}, result,
           state: result.isError ? "error" : "ok", policy: "allowed",
@@ -2622,8 +2752,10 @@ function llmsTxt() {
       "notifications/resources/updated when that URI's data " +
       "changes. Clients that do not surface resources can use the " +
       "tools above for the same data.",
-      "",
     );
+    const plrs = paidLaneResourcesSentence();
+    if (plrs) lines.push("", plrs);
+    lines.push("");
   }
   lines.push(
     "",
@@ -2974,7 +3106,7 @@ async function trustPage(env) {
 <ul>
 ${resourceDocList().map((r) => `<li><code>${escHtml(r.uri)}</code>: ${escHtml(r.name)}. ${escHtml(r.description)}</li>`).join("\n")}
 </ul>
-`
+${paidLaneResourcesSentence() ? `<p>${escHtml(paidLaneResourcesSentence())}</p>\n` : ""}`
     : "";
 
   const receiptsHtml = RECEIPTS_ENABLED
@@ -3092,10 +3224,12 @@ async function indexPayload(env) {
     data: await dataBlockSafe(env),
   };
   if (RESOURCES_ENABLED) {
+    const plrs = paidLaneResourcesSentence();
     payload.resources = {
       subscribable: true,
       list: resourceDocList().map((r) => r.uri),
-      how: "resources/list and resources/read over this MCP endpoint; resources/subscribe plus the GET text/event-stream on /mcp delivers notifications/resources/updated when a subscribed URI changes.",
+      how: "resources/list and resources/read over this MCP endpoint; resources/subscribe plus the GET text/event-stream on /mcp delivers notifications/resources/updated when a subscribed URI changes." +
+        (plrs ? " " + plrs : ""),
     };
   }
   return payload;
@@ -3251,6 +3385,17 @@ export default {
     }
     if (request.method === "GET" && path === "/mcp" && RESOURCES_ENABLED &&
         (request.headers.get("Accept") || "").includes("text/event-stream")) {
+      // Paid lane (v1.3.2): the stream is part of the resources
+      // surface, so on a paid-lane server a caller without a
+      // verified paid-tier key gets the same 404 a resources-off
+      // server returns for this route.
+      if (paidLaneResources()) {
+        const streamAuth = await resolveKey(request,
+          { env: env || {}, authCache: new Map() });
+        if (!isPaidTier(streamAuth)) {
+          return withCors(new Response("not found", { status: 404 }));
+        }
+      }
       // Streamable HTTP server-to-client stream (v1.3.0
       // resources extension): carries resources/updated
       // notifications for this caller's subscriptions.
