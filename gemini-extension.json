@@ -1,0 +1,10 @@
+{
+  "name": "game-deals",
+  "description": "Live PC game deals judged against the historical low: cheapest ever price, store offers, verdicts.",
+  "version": "1.0.0",
+  "mcpServers": {
+    "game-deals": {
+      "httpUrl": "https://game-deals-mcp.jzeichner.workers.dev/mcp"
+    }
+  }
+}
