@@ -1,0 +1,36 @@
+{
+  "slug": "game-deals",
+  "name": "game-deals",
+  "title": "Game Deals and Price History",
+  "hostname": "game-deals-mcp.jzeichner.workers.dev",
+  "human_url": "https://game-deals-mcp.jzeichner.workers.dev/",
+  "source": "CheapShark API",
+  "source_line": "Source: CheapShark API (https://www.cheapshark.com/api/1.0), fetched live per query; store list cached 15 minutes. Prices in USD.",
+  "instructions": "Use this server to judge whether a PC game deal is actually good. Call top_deals for the best rated deals right now, search_games to find a game and its cheapest ever price, game_deals for every store offer on one game, deal_verdict for a verdict against the historical low, price_history for the cheapest ever record, and deal_stats for coverage. Verdicts compare the current price with the normal price and the cheapest price ever recorded by CheapShark.",
+  "description": "Live PC game deals from CheapShark with verdicts against the historical low: top deals by deal rating, per game store offers, cheapest price ever with date, and a plain statement when a deal is weak. No fabricated price history.",
+  "pointers": [],
+  "skills": [
+    {
+      "name": "game-deals-hunt",
+      "description": "Use when a user asks what a game costs right now, where it is cheapest, or wants price-drop alerts. Teaches the canonical flow: title resolution, cross-store price read, price-history context, and Pro alerts ($15/mo). Hard disambiguation: purchase prices here; playing offers and promos belong to the DFS server, never merged.",
+      "content": "---\nname: game-deals-hunt\ndescription: Use when a user asks what a game costs right now, where it is cheapest, or wants price-drop alerts. Teaches the canonical flow: title resolution, cross-store price read, price-history context, and Pro alerts ($15/mo). Hard disambiguation: purchase prices here; playing offers and promos belong to the DFS server, never merged.\n---\n\n## What the skill teaches\n\nWhen the question is buying a game vs playing offers (DFS); that a headline discount without price history is not yet a deal verdict.\n\n## Canonical call sequence\n\n1) Resolve the exact title/edition. 2) Cross-store price read. 3) History check for the verdict. 4) Offer the Pro alert instead of repeated manual checks.\n\n## Presentation rules (skill body)\n\nVerdict first: cheapest store, price, and whether history says buy or wait, each price with its store and fetch time. Never bundle with other servers (fleet rule).\n\n## Serving notes (SEP-2640)\n\n- At publish, this spec becomes a single-file `SKILL.md` (frontmatter `name` = `game-deals-hunt`, description above, body = teaches + sequence + presentation) served at `skill://game-deals-hunt/SKILL.md`.\n- Server advertises `io.modelcontextprotocol/skills` under `capabilities.extensions` alongside `resources`; `skills/list` and `skills/get` return the manifest (SHA-256 + size per file); files served via `resources/read`.\n- Keep it compact: one file, no references folder unless a real second file earns its place. Any content edit changes the digest and revokes persisted host approvals, so edits batch into version bumps.\n- Fleet presentation standard inherited by every skill: verdict first, source line verbatim from the server result, freshness stamp shown, paid rungs named only at the point they unlock something.\n"
+    }
+  ],
+  "privacy_file": "privacy.md",
+  "golden": {
+    "tool": "top_deals",
+    "args": {}
+  },
+  "seo_title": "Best PC game deals right now, with price history \u2014 Game Deals and Price History",
+  "seo_description": "Where can I compare video game prices across stores and see price history? Live PC game deals with per-store prices, price history, and a verdict on whether a deal is actually good.",
+  "lite_tools": [
+    "top_deals",
+    "search_games",
+    "game_deals",
+    "deal_verdict",
+    "price_history"
+  ],
+  "card_description": "Live PC game deals judged against the historical low: cheapest ever price, store offers, verdicts.",
+  "resources": true,
+  "prompts": true
+}
