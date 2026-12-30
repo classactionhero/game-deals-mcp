@@ -83,7 +83,7 @@ $499 B2B tier and why, $49/mo commercial license instead),
 MARKETPLACES.md (MCPize primary copy, API.market copy),
 LICENSE-OFFER.md ($49/mo commercial draft, staged only, not
 sent). MCPize and API.market listings are staged copy, not yet
-submitted; MCPize KYC and similar gated steps are Jordan's.
+submitted; MCPize KYC and similar gated steps are the owner's.
 
 ## Kill criterion and deadline
 
