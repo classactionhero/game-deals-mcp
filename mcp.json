@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "game-deals": {
+      "url": "https://game-deals-mcp.jzeichner.workers.dev/mcp",
+      "type": "streamable-http"
+    }
+  }
+}
