@@ -24,7 +24,7 @@ import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CS = "https://www.cheapshark.com/api/1.0"
-UA = "GameDealsMCP/1.0 (contact: jzeichner@gmail.com)"
+UA = "GameDealsMCP/1.0 (contact: press@classactionhero.app)"
 LOG = []
 
 
