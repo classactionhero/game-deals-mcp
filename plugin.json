@@ -1,0 +1,6 @@
+{
+  "name": "game-deals",
+  "version": "1.0.0",
+  "description": "Live PC game deals judged against the historical low: cheapest ever price, store offers, verdicts.",
+  "mcpServers": "./mcp.json"
+}
