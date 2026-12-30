@@ -1,0 +1,1203 @@
+{
+  "generated_at": "2026-12-28T23:07:17Z",
+  "source": "CheapShark API (https://www.cheapshark.com/api/1.0)",
+  "stores_listed": 35,
+  "stores_active": 13,
+  "stores": [
+    {
+      "storeID": "1",
+      "storeName": "Steam",
+      "isActive": 1
+    },
+    {
+      "storeID": "2",
+      "storeName": "GamersGate",
+      "isActive": 1
+    },
+    {
+      "storeID": "3",
+      "storeName": "GreenManGaming",
+      "isActive": 1
+    },
+    {
+      "storeID": "4",
+      "storeName": "Amazon",
+      "isActive": 0
+    },
+    {
+      "storeID": "5",
+      "storeName": "GameStop",
+      "isActive": 0
+    },
+    {
+      "storeID": "6",
+      "storeName": "Direct2Drive",
+      "isActive": 0
+    },
+    {
+      "storeID": "7",
+      "storeName": "GOG",
+      "isActive": 1
+    },
+    {
+      "storeID": "8",
+      "storeName": "Origin",
+      "isActive": 0
+    },
+    {
+      "storeID": "9",
+      "storeName": "Get Games",
+      "isActive": 0
+    },
+    {
+      "storeID": "10",
+      "storeName": "Shiny Loot",
+      "isActive": 0
+    },
+    {
+      "storeID": "11",
+      "storeName": "Humble Store",
+      "isActive": 0
+    },
+    {
+      "storeID": "12",
+      "storeName": "Desura",
+      "isActive": 0
+    },
+    {
+      "storeID": "13",
+      "storeName": "Uplay",
+      "isActive": 1
+    },
+    {
+      "storeID": "14",
+      "storeName": "IndieGameStand",
+      "isActive": 0
+    },
+    {
+      "storeID": "15",
+      "storeName": "Fanatical",
+      "isActive": 1
+    },
+    {
+      "storeID": "16",
+      "storeName": "Gamesrocket",
+      "isActive": 0
+    },
+    {
+      "storeID": "17",
+      "storeName": "Games Republic",
+      "isActive": 0
+    },
+    {
+      "storeID": "18",
+      "storeName": "SilaGames",
+      "isActive": 0
+    },
+    {
+      "storeID": "19",
+      "storeName": "Playfield",
+      "isActive": 0
+    },
+    {
+      "storeID": "20",
+      "storeName": "ImperialGames",
+      "isActive": 0
+    },
+    {
+      "storeID": "21",
+      "storeName": "WinGameStore",
+      "isActive": 1
+    },
+    {
+      "storeID": "22",
+      "storeName": "FunStockDigital",
+      "isActive": 0
+    },
+    {
+      "storeID": "23",
+      "storeName": "GameBillet",
+      "isActive": 1
+    },
+    {
+      "storeID": "24",
+      "storeName": "Voidu",
+      "isActive": 0
+    },
+    {
+      "storeID": "25",
+      "storeName": "Epic Games Store",
+      "isActive": 1
+    },
+    {
+      "storeID": "26",
+      "storeName": "Razer Game Store",
+      "isActive": 0
+    },
+    {
+      "storeID": "27",
+      "storeName": "Gamesplanet",
+      "isActive": 1
+    },
+    {
+      "storeID": "28",
+      "storeName": "Gamesload",
+      "isActive": 0
+    },
+    {
+      "storeID": "29",
+      "storeName": "2Game",
+      "isActive": 0
+    },
+    {
+      "storeID": "30",
+      "storeName": "IndieGala",
+      "isActive": 1
+    },
+    {
+      "storeID": "31",
+      "storeName": "Blizzard Shop",
+      "isActive": 0
+    },
+    {
+      "storeID": "32",
+      "storeName": "AllYouPlay",
+      "isActive": 1
+    },
+    {
+      "storeID": "33",
+      "storeName": "DLGamer",
+      "isActive": 0
+    },
+    {
+      "storeID": "34",
+      "storeName": "Noctre",
+      "isActive": 0
+    },
+    {
+      "storeID": "35",
+      "storeName": "DreamGame",
+      "isActive": 1
+    }
+  ],
+  "top_deals_count": 100,
+  "top_deals": [
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "gameID": "273928",
+      "storeID": "30",
+      "salePrice": "3.08",
+      "normalPrice": "69.99",
+      "savings": "95.599371",
+      "dealRating": "10.0",
+      "steamAppID": "315210"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "gameID": "273928",
+      "storeID": "23",
+      "salePrice": "2.89",
+      "normalPrice": "69.99",
+      "savings": "95.870839",
+      "dealRating": "10.0",
+      "steamAppID": "315210"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "gameID": "273928",
+      "storeID": "27",
+      "salePrice": "3.43",
+      "normalPrice": "69.99",
+      "savings": "95.099300",
+      "dealRating": "10.0",
+      "steamAppID": "315210"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "gameID": "273928",
+      "storeID": "21",
+      "salePrice": "3.49",
+      "normalPrice": "69.99",
+      "savings": "95.013573",
+      "dealRating": "10.0",
+      "steamAppID": "315210"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "gameID": "273928",
+      "storeID": "2",
+      "salePrice": "3.50",
+      "normalPrice": "69.99",
+      "savings": "94.999286",
+      "dealRating": "10.0",
+      "steamAppID": "315210"
+    },
+    {
+      "title": "Marvels Midnight Suns Digital Edition",
+      "gameID": "247685",
+      "storeID": "23",
+      "salePrice": "6.78",
+      "normalPrice": "79.99",
+      "savings": "91.523940",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Watch Dogs Legion Deluxe Edition",
+      "gameID": "233317",
+      "storeID": "27",
+      "salePrice": "9.69",
+      "normalPrice": "69.99",
+      "savings": "86.155165",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+      "gameID": "277506",
+      "storeID": "23",
+      "salePrice": "7.00",
+      "normalPrice": "69.99",
+      "savings": "89.998571",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Ultimate Edition",
+      "gameID": "277507",
+      "storeID": "23",
+      "salePrice": "7.50",
+      "normalPrice": "74.99",
+      "savings": "89.998666",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Watch_Dogs 2 Gold Edition",
+      "gameID": "153679",
+      "storeID": "27",
+      "salePrice": "10.99",
+      "normalPrice": "79.99",
+      "savings": "86.260783",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "RiMS Ultimate Edition",
+      "gameID": "233552",
+      "storeID": "2",
+      "salePrice": "3.47",
+      "normalPrice": "69.50",
+      "savings": "95.007194",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Far Cry 5 Gold Edition",
+      "gameID": "169242",
+      "storeID": "27",
+      "salePrice": "12.40",
+      "normalPrice": "89.99",
+      "savings": "86.220691",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "FOR HONOR Year 8 Ultimate Edition",
+      "gameID": "283720",
+      "storeID": "27",
+      "salePrice": "12.40",
+      "normalPrice": "89.99",
+      "savings": "86.220691",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "gameID": "273928",
+      "storeID": "3",
+      "salePrice": "2.91",
+      "normalPrice": "69.99",
+      "savings": "95.842263",
+      "dealRating": "10.0",
+      "steamAppID": "315210"
+    },
+    {
+      "title": "Far Cry 5 and Far Cry New Dawn Deluxe Edition Bundle",
+      "gameID": "198630",
+      "storeID": "27",
+      "salePrice": "13.75",
+      "normalPrice": "99.99",
+      "savings": "86.248625",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Strange Brigade - Deluxe Edition",
+      "gameID": "186386",
+      "storeID": "2",
+      "salePrice": "8.00",
+      "normalPrice": "79.99",
+      "savings": "89.998750",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Sniper Elite 4 Deluxe Edition",
+      "gameID": "158734",
+      "storeID": "2",
+      "salePrice": "9.00",
+      "normalPrice": "89.99",
+      "savings": "89.998889",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Remnant II - Ultimate Edition",
+      "gameID": "268442",
+      "storeID": "21",
+      "salePrice": "5.89",
+      "normalPrice": "69.99",
+      "savings": "91.584512",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "The Book of Unwritten Tales Collection",
+      "gameID": "123221",
+      "storeID": "21",
+      "salePrice": "5.99",
+      "normalPrice": "69.95",
+      "savings": "91.436741",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Far Cry New Dawn Ultimate Edition",
+      "gameID": "233349",
+      "storeID": "27",
+      "salePrice": "17.81",
+      "normalPrice": "129.99",
+      "savings": "86.298946",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "One Punch Man: A Hero Nobody Knows Deluxe Edition",
+      "gameID": "210040",
+      "storeID": "23",
+      "salePrice": "6.08",
+      "normalPrice": "79.99",
+      "savings": "92.399050",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "gameID": "273928",
+      "storeID": "25",
+      "salePrice": "3.49",
+      "normalPrice": "69.99",
+      "savings": "95.013573",
+      "dealRating": "10.0",
+      "steamAppID": "315210"
+    },
+    {
+      "title": "ONE PIECE World Seeker Deluxe Edition",
+      "gameID": "198716",
+      "storeID": "23",
+      "salePrice": "6.99",
+      "normalPrice": "89.99",
+      "savings": "92.232470",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "CODE VEIN Deluxe Edition",
+      "gameID": "202932",
+      "storeID": "23",
+      "salePrice": "6.53",
+      "normalPrice": "79.99",
+      "savings": "91.836480",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "The Incredible Adventures of Van Helsing Anthology",
+      "gameID": "165849",
+      "storeID": "21",
+      "salePrice": "6.29",
+      "normalPrice": "74.99",
+      "savings": "91.612215",
+      "dealRating": "10.0",
+      "steamAppID": "75825"
+    },
+    {
+      "title": "Test Drive Unlimited Solar Crown  Gold Edition",
+      "gameID": "287418",
+      "storeID": "23",
+      "salePrice": "11.95",
+      "normalPrice": "79.99",
+      "savings": "85.060633",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
+      "gameID": "278533",
+      "storeID": "30",
+      "salePrice": "4.38",
+      "normalPrice": "99.99",
+      "savings": "95.619562",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Darksiders Blades and Whip Franchise Pack",
+      "gameID": "195476",
+      "storeID": "21",
+      "salePrice": "7.99",
+      "normalPrice": "79.99",
+      "savings": "90.011251",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "The Crew Motorfest Deluxe Edition",
+      "gameID": "278173",
+      "storeID": "27",
+      "salePrice": "14.65",
+      "normalPrice": "79.99",
+      "savings": "81.685211",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Digital Edition",
+      "gameID": "247685",
+      "storeID": "21",
+      "salePrice": "7.49",
+      "normalPrice": "79.99",
+      "savings": "90.636330",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Omega Labyrinth Life - Deluxe Edition",
+      "gameID": "213719",
+      "storeID": "23",
+      "salePrice": "12.78",
+      "normalPrice": "79.99",
+      "savings": "84.023003",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "F.I.S.H.",
+      "gameID": "227763",
+      "storeID": "25",
+      "salePrice": "9.99",
+      "normalPrice": "99.99",
+      "savings": "90.009001",
+      "dealRating": "10.0",
+      "steamAppID": "1572270"
+    },
+    {
+      "title": "Fairy Fencer F: Refrain Chord - Deluxe Edition",
+      "gameID": "261037",
+      "storeID": "30",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Touhou Spell Carnival Deluxe Edition",
+      "gameID": "304593",
+      "storeID": "30",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Remnant II - Ultimate Edition",
+      "gameID": "268442",
+      "storeID": "2",
+      "salePrice": "7.00",
+      "normalPrice": "69.99",
+      "savings": "89.998571",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Tennis World Tour Legends Edition",
+      "gameID": "188245",
+      "storeID": "2",
+      "salePrice": "7.00",
+      "normalPrice": "69.98",
+      "savings": "89.997142",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "EA SPORTS PGA TOUR",
+      "gameID": "256277",
+      "storeID": "25",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "10.0",
+      "steamAppID": "1677350"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League - Deluxe Edition",
+      "gameID": "278525",
+      "storeID": "23",
+      "salePrice": "4.11",
+      "normalPrice": "99.99",
+      "savings": "95.889589",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Legendary Edition",
+      "gameID": "247664",
+      "storeID": "21",
+      "salePrice": "8.99",
+      "normalPrice": "99.99",
+      "savings": "91.009101",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "ONE PIECE BURNING BLOOD GOLD EDITION",
+      "gameID": "157072",
+      "storeID": "23",
+      "salePrice": "7.79",
+      "normalPrice": "74.99",
+      "savings": "89.611948",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "CUSTOM MECH WARS ULTIMATE EDITION",
+      "gameID": "285770",
+      "storeID": "23",
+      "salePrice": "12.98",
+      "normalPrice": "74.99",
+      "savings": "82.691025",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
+      "gameID": "278533",
+      "storeID": "27",
+      "salePrice": "4.85",
+      "normalPrice": "99.99",
+      "savings": "95.149515",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
+      "gameID": "278533",
+      "storeID": "21",
+      "salePrice": "4.99",
+      "normalPrice": "99.99",
+      "savings": "95.009501",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Watch Dogs: Legion Gold Edition",
+      "gameID": "202373",
+      "storeID": "27",
+      "salePrice": "18.26",
+      "normalPrice": "99.99",
+      "savings": "81.738174",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
+      "gameID": "278533",
+      "storeID": "2",
+      "salePrice": "5.00",
+      "normalPrice": "99.99",
+      "savings": "94.999500",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Remnant II - Ultimate Edition",
+      "gameID": "268442",
+      "storeID": "23",
+      "salePrice": "5.87",
+      "normalPrice": "69.99",
+      "savings": "91.613088",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Unite Special Edition",
+      "gameID": "283120",
+      "storeID": "25",
+      "salePrice": "23.99",
+      "normalPrice": "159.99",
+      "savings": "85.005313",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "ONE PIECE BURNING BLOOD GOLD EDITION",
+      "gameID": "157072",
+      "storeID": "21",
+      "salePrice": "8.49",
+      "normalPrice": "74.98",
+      "savings": "88.676981",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Need for Speed Heat Deluxe Edition",
+      "gameID": "204097",
+      "storeID": "25",
+      "salePrice": "3.49",
+      "normalPrice": "69.99",
+      "savings": "95.013573",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Battlefield 2042 Elite Edition",
+      "gameID": "262908",
+      "storeID": "25",
+      "salePrice": "4.49",
+      "normalPrice": "89.99",
+      "savings": "95.010557",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Borderlands 3: Ultimate Edition",
+      "gameID": "222843",
+      "storeID": "23",
+      "salePrice": "16.89",
+      "normalPrice": "99.99",
+      "savings": "83.108311",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Watch Dogs: Legion Ultimate Edition",
+      "gameID": "202374",
+      "storeID": "27",
+      "salePrice": "21.87",
+      "normalPrice": "119.99",
+      "savings": "81.773481",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Hogwarts Legacy: Deluxe Edition",
+      "gameID": "250309",
+      "storeID": "30",
+      "salePrice": "6.19",
+      "normalPrice": "69.99",
+      "savings": "91.155879",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "X4: Community of Planets Edition (2024)",
+      "gameID": "288410",
+      "storeID": "2",
+      "salePrice": "20.00",
+      "normalPrice": "99.99",
+      "savings": "79.998000",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Ni no Kuni II: Revenant Kingdom - The Prince's Edition",
+      "gameID": "171780",
+      "storeID": "23",
+      "salePrice": "10.33",
+      "normalPrice": "79.98",
+      "savings": "87.084271",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Egosoft Collection",
+      "gameID": "151359",
+      "storeID": "2",
+      "salePrice": "18.00",
+      "normalPrice": "89.99",
+      "savings": "79.997778",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "The Incredible Adventures of Van Helsing Anthology",
+      "gameID": "165849",
+      "storeID": "23",
+      "salePrice": "5.98",
+      "normalPrice": "74.99",
+      "savings": "92.025603",
+      "dealRating": "10.0",
+      "steamAppID": "75825"
+    },
+    {
+      "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition",
+      "gameID": "252842",
+      "storeID": "23",
+      "salePrice": "5.77",
+      "normalPrice": "69.99",
+      "savings": "91.755965",
+      "dealRating": "10.0",
+      "steamAppID": "785847"
+    },
+    {
+      "title": "Back 4 Blood Deluxe",
+      "gameID": "293096",
+      "storeID": "30",
+      "salePrice": "7.99",
+      "normalPrice": "89.99",
+      "savings": "91.121236",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Hogwarts Legacy: Digital Deluxe Edition",
+      "gameID": "250301",
+      "storeID": "23",
+      "salePrice": "5.79",
+      "normalPrice": "69.99",
+      "savings": "91.727390",
+      "dealRating": "10.0",
+      "steamAppID": null
+    },
+    {
+      "title": "Middle-earth: The Shadow Bundle",
+      "gameID": "237067",
+      "storeID": "23",
+      "salePrice": "5.90",
+      "normalPrice": "69.99",
+      "savings": "91.570224",
+      "dealRating": "9.9",
+      "steamAppID": "648168"
+    },
+    {
+      "title": "The Quarry Deluxe Edition",
+      "gameID": "242112",
+      "storeID": "23",
+      "salePrice": "5.93",
+      "normalPrice": "69.99",
+      "savings": "91.527361",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "TEKKEN 7 - Originals Edition",
+      "gameID": "237593",
+      "storeID": "23",
+      "salePrice": "11.60",
+      "normalPrice": "89.99",
+      "savings": "87.109679",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "The Quarry Deluxe Edition",
+      "gameID": "242112",
+      "storeID": "30",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "Dying Light 2: Stay Human Digital Extras Edition",
+      "gameID": "291975",
+      "storeID": "30",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.9",
+      "steamAppID": "1150220"
+    },
+    {
+      "title": "Back 4 Blood Ultimate",
+      "gameID": "293097",
+      "storeID": "30",
+      "salePrice": "8.88",
+      "normalPrice": "99.99",
+      "savings": "91.119112",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "The Quarry Deluxe Edition",
+      "gameID": "242112",
+      "storeID": "3",
+      "salePrice": "6.09",
+      "normalPrice": "69.99",
+      "savings": "91.298757",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "The Incredible Adventures of Van Helsing Anthology",
+      "gameID": "165849",
+      "storeID": "27",
+      "salePrice": "6.40",
+      "normalPrice": "74.99",
+      "savings": "91.465529",
+      "dealRating": "9.9",
+      "steamAppID": "75825"
+    },
+    {
+      "title": "Far Cry 6 - Deluxe Edition",
+      "gameID": "251811",
+      "storeID": "27",
+      "salePrice": "18.26",
+      "normalPrice": "79.99",
+      "savings": "77.172147",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "Back 4 Blood: Deluxe Edition",
+      "gameID": "235448",
+      "storeID": "23",
+      "salePrice": "7.45",
+      "normalPrice": "89.99",
+      "savings": "91.721302",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Digital Edition",
+      "gameID": "247685",
+      "storeID": "30",
+      "salePrice": "7.99",
+      "normalPrice": "79.99",
+      "savings": "90.011251",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "Rims Racing : Ultimate Edition",
+      "gameID": "233561",
+      "storeID": "30",
+      "salePrice": "3.47",
+      "normalPrice": "69.50",
+      "savings": "95.007194",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "CODE VEIN Deluxe Edition",
+      "gameID": "202932",
+      "storeID": "3",
+      "salePrice": "6.96",
+      "normalPrice": "79.99",
+      "savings": "91.298912",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Digital Edition",
+      "gameID": "247685",
+      "storeID": "3",
+      "salePrice": "6.96",
+      "normalPrice": "79.99",
+      "savings": "91.298912",
+      "dealRating": "9.9",
+      "steamAppID": null
+    },
+    {
+      "title": "Back 4 Blood: Ultimate Edition",
+      "gameID": "235447",
+      "storeID": "23",
+      "salePrice": "8.28",
+      "normalPrice": "99.99",
+      "savings": "91.719172",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "SCARLET NEXUS Deluxe",
+      "gameID": "227569",
+      "storeID": "21",
+      "salePrice": "11.39",
+      "normalPrice": "79.99",
+      "savings": "85.760720",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Dragon Ball Fighter Z  FighterZ Edition",
+      "gameID": "174472",
+      "storeID": "23",
+      "salePrice": "12.36",
+      "normalPrice": "89.99",
+      "savings": "86.265141",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Legendary Edition",
+      "gameID": "247664",
+      "storeID": "23",
+      "salePrice": "8.45",
+      "normalPrice": "99.99",
+      "savings": "91.549155",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Ni no Kuni II: Revenant Kingdom - The Prince's Edition",
+      "gameID": "171780",
+      "storeID": "21",
+      "salePrice": "11.49",
+      "normalPrice": "79.98",
+      "savings": "85.633908",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+      "gameID": "277506",
+      "storeID": "27",
+      "salePrice": "6.70",
+      "normalPrice": "69.99",
+      "savings": "90.427204",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "The Quarry Deluxe Edition",
+      "gameID": "242112",
+      "storeID": "27",
+      "salePrice": "6.70",
+      "normalPrice": "69.99",
+      "savings": "90.427204",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Hogwarts Legacy: Digital Deluxe Edition",
+      "gameID": "250301",
+      "storeID": "27",
+      "salePrice": "6.70",
+      "normalPrice": "69.99",
+      "savings": "90.427204",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "TEKKEN 7 - Definitive Edition",
+      "gameID": "237594",
+      "storeID": "23",
+      "salePrice": "14.14",
+      "normalPrice": "109.99",
+      "savings": "87.144286",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "TEKKEN 7 - Originals Edition",
+      "gameID": "237593",
+      "storeID": "21",
+      "salePrice": "12.59",
+      "normalPrice": "89.99",
+      "savings": "86.009557",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Ultimate Edition",
+      "gameID": "277507",
+      "storeID": "27",
+      "salePrice": "7.16",
+      "normalPrice": "74.99",
+      "savings": "90.452060",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Legendary Edition",
+      "gameID": "247664",
+      "storeID": "3",
+      "salePrice": "8.70",
+      "normalPrice": "99.99",
+      "savings": "91.299130",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Legendary Edition",
+      "gameID": "247664",
+      "storeID": "30",
+      "salePrice": "9.99",
+      "normalPrice": "99.99",
+      "savings": "90.009001",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Marvels Midnight Suns Digital Edition",
+      "gameID": "247685",
+      "storeID": "27",
+      "salePrice": "7.62",
+      "normalPrice": "79.99",
+      "savings": "90.473809",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Dying Light 2: Stay Human Digital Extras Edition",
+      "gameID": "291975",
+      "storeID": "23",
+      "salePrice": "6.95",
+      "normalPrice": "69.99",
+      "savings": "90.070010",
+      "dealRating": "9.8",
+      "steamAppID": "1150220"
+    },
+    {
+      "title": "Hogwarts Legacy: Digital Deluxe Edition",
+      "gameID": "250301",
+      "storeID": "21",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition",
+      "gameID": "252842",
+      "storeID": "21",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.8",
+      "steamAppID": "785847"
+    },
+    {
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+      "gameID": "277506",
+      "storeID": "21",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+      "gameID": "277506",
+      "storeID": "30",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Middle-earth: The Shadow Bundle",
+      "gameID": "237067",
+      "storeID": "21",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.8",
+      "steamAppID": "648168"
+    },
+    {
+      "title": "The Quarry Deluxe Edition",
+      "gameID": "242112",
+      "storeID": "21",
+      "salePrice": "6.99",
+      "normalPrice": "69.99",
+      "savings": "90.012859",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "The Quarry Deluxe Edition",
+      "gameID": "242112",
+      "storeID": "2",
+      "salePrice": "7.00",
+      "normalPrice": "69.99",
+      "savings": "89.998571",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+      "gameID": "277506",
+      "storeID": "2",
+      "salePrice": "7.00",
+      "normalPrice": "69.99",
+      "savings": "89.998571",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Hogwarts Legacy: Deluxe Edition",
+      "gameID": "250309",
+      "storeID": "2",
+      "salePrice": "7.00",
+      "normalPrice": "69.99",
+      "savings": "89.998571",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "CODE VEIN Deluxe Edition",
+      "gameID": "202932",
+      "storeID": "21",
+      "salePrice": "7.79",
+      "normalPrice": "79.99",
+      "savings": "90.261283",
+      "dealRating": "9.8",
+      "steamAppID": null
+    },
+    {
+      "title": "Aces and Adventures",
+      "gameID": "256932",
+      "storeID": "23",
+      "salePrice": "1.44",
+      "normalPrice": "19.99",
+      "savings": "92.796398",
+      "dealRating": "9.8",
+      "steamAppID": "1815570"
+    }
+  ],
+  "price_history_sample": {
+    "title": "Portal 2",
+    "gameID": "36",
+    "cheapestPriceEver": {
+      "price": "0.99",
+      "date": 1561485700
+    },
+    "current_deals": [
+      {
+        "storeID": "1",
+        "dealID": "rwQ2JCEr5NOySyBsAj6fyPuZg4qMlh9w67U%2BmM6b2VE%3D",
+        "price": "1.99",
+        "retailPrice": "9.99",
+        "savings": "80.080080"
+      }
+    ]
+  }
+}
